@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- STUDENT LANDING SCREEN -->
+  <!-- This is hidden by default. JS shows it when ?class= is in the URL -->
+  <div id="student-landing" class="hidden overlay-screen">
+    <div class="card landing-card">
+      <h1>English Practice</h1>
+      <p id="student-class-name"></p>
+      <label for="student-name-input">Enter your name to begin</label>
+      <input id="student-name-input" type="text" placeholder="Your name" />
+      <p id="student-name-error" class="message wrong hidden"></p>
+      <button id="student-start-button">Start</button>
+    </div>
+  </div>
+
+  <!-- STUDENT LESSON PICKER -->
+  <!-- Shown after the student enters their name -->
+  <div id="student-lessons" class="hidden overlay-screen">
+    <div class="card landing-card">
+      <h1>Choose a Lesson</h1>
+      <p id="student-greeting"></p>
+      <div id="student-lessons-list"></div>
+    </div>
+  </div>
+
+
+  <main class="app">
+    <header>
+      <h1>English Practice</h1>
+      <p>Pick a task below and start practicing.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="fill">Fill in the Gaps</button>
+      <button class="tab-button" data-tab="choice">Multiple Choice</button>
+      <button class="tab-button" data-tab="match">Matching Pairs</button>
+      <button class="tab-button" data-tab="teacher">Manage Questions</button>
+    </nav>
+
+    <!-- Only shown in student mode -->
+    <button id="back-to-lessons-btn" class="hidden secondary">← Back to lessons</button>
+
+    <section id="panel-quiz" class="tab-panel">
+      <section id="quiz-card" class="card">
+        <div class="progress-row">
+          <span id="progress">Question 1 of 5</span>
+          <span>Score: <strong id="score">0</strong></span>
+        </div>
+        <h2 id="quiz-heading">Fill in the Gaps</h2>
+        <p id="question" class="question">Loading question...</p>
+        <div id="answer-area" class="answer-area"></div>
+        <div class="buttons">
+          <button id="check-button">Check answer</button>
+          <button id="next-button" class="secondary">Next</button>
+        </div>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section id="finish-screen" class="card hidden">
+        <h2>Finished!</h2>
+        <p>Your final score: <strong id="final-score"></strong></p>
+        <button id="restart-button">Try again</button>
+      </section>
+
+      <p id="quiz-empty" class="empty-state hidden">
+        No questions here yet. Add some in <strong>Manage Questions</strong>.
+      </p>
+    </section>
+
+    <section id="panel-match" class="tab-panel hidden">
+      <section id="match-card" class="card">
+        <div class="progress-row">
+          <span id="match-progress">Task 1 of 1</span>
+          <span>Score: <strong id="match-score">0</strong></span>
+        </div>
+        <h2>Matching Pairs</h2>
+        <p id="match-instructions" class="question"></p>
+        <div class="match-columns">
+          <div id="match-left" class="match-column"></div>
+          <div id="match-right" class="match-column"></div>
+        </div>
+        <p id="match-message" class="message"></p>
+        <div class="buttons">
+          <button id="match-next-button" class="secondary hidden">Next task</button>
+        </div>
+      </section>
+
+      <section id="match-finish-screen" class="card hidden">
+        <h2>Finished!</h2>
+        <p>Your final score: <strong id="match-final-score"></strong></p>
+        <button id="match-restart-button">Try again</button>
+      </section>
+
+      <p id="match-empty" class="empty-state hidden">
+        No matching tasks yet. Add some in <strong>Manage Questions</strong>.
+      </p>
+    </section>
+
+<section id="panel-teacher" class="tab-panel hidden">
+      <section class="card teacher-card">
+        <h2>Manage Questions</h2>
+
+        <!-- Inner tabs: switch between Questions and Classes -->
+        <div class="teacher-tabs">
+          <button class="teacher-tab-btn active" data-teacher-tab="questions">Questions</button>
+          <button class="teacher-tab-btn" data-teacher-tab="classes">Classes</button>
+        </div>
+
+        <!-- QUESTIONS sub-panel (visible by default) -->
+        <div id="teacher-panel-questions">
+
+          <label for="new-type">Question type</label>
+          <select id="new-type">
+            <option value="fill">Fill in the gap(s)</option>
+            <option value="choice">Multiple choice</option>
+            <option value="match">Matching pairs</option>
+          </select>
+
+          <label for="new-question">Question / task instructions</label>
+          <input id="new-question" type="text" placeholder="Example: Yesterday I ___ to school." />
+
+          <div id="fill-fields">
+            <label for="new-answer">Correct answer(s)</label>
+            <input id="new-answer" type="text" placeholder="went   (multiple gaps: went, seen)" />
+          </div>
+
+          <div id="choice-fields" class="hidden">
+            <label for="new-options">Options (comma separated)</label>
+            <input id="new-options" type="text" placeholder="go, goes, going, gone" />
+            <label for="new-choice-answer">Correct option</label>
+            <input id="new-choice-answer" type="text" placeholder="goes" />
+          </div>
+
+          <div id="match-fields" class="hidden">
+            <label for="new-pairs">Pairs (one per line: left | right)</label>
+            <textarea id="new-pairs" rows="5" placeholder="go | went&#10;do | done&#10;see | saw"></textarea>
+          </div>
+
+          <label for="new-explanation">Explanation</label>
+          <input id="new-explanation" type="text" placeholder="Example: Past Simple of go is went." />
+
+          <button id="add-question-button">Add question</button>
+          <button id="reset-questions-button" class="secondary">Reset questions</button>
+
+          <h3>Your questions</h3>
+          <div id="question-list"></div>
+          <p id="teacher-message" class="message"></p>
+
+        </div>
+        <!-- END questions sub-panel -->
+
+        <!-- CLASSES sub-panel (hidden by default) -->
+        <div id="teacher-panel-classes" class="hidden">
+          <p>Create a class and share its link with your students.</p>
+
+          <label for="class-name-input">Class name</label>
+          <input id="class-name-input" type="text" placeholder="e.g. Class A, Group 3B" />
+          <button id="create-class-button">Create class</button>
+          <p id="class-message" class="message"></p>
+
+          <h3>Your classes</h3>
+          <div id="classes-list"></div>
+        </div>
+        <!-- END classes sub-panel -->
+
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172033;
+}
+
+.app {
+  width: min(700px, calc(100% - 32px));
+  margin: 48px auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  flex: 1 1 auto;
+  background: white;
+  color: #5d6779;
+  border: 2px solid #dbe3ef;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-button:hover {
+  border-color: #93c5fd;
+}
+
+.tab-button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.tab-panel {
+  width: 100%;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(23, 32, 51, 0.12);
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #5d6779;
+}
+
+.question {
+  font-size: 24px;
+  line-height: 1.8;
+  margin: 28px 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Inline blanks inside the question text (fill-in-the-gap type) */
+.blank-input {
+  display: inline-block;
+  width: 140px;
+  padding: 6px 10px;
+  font-size: 18px;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  margin: 0 4px;
+  vertical-align: baseline;
+}
+
+/* Holds either nothing (fill type) or the choice buttons (choice type) */
+.answer-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice-option {
+  width: auto;
+  background: white;
+  color: #172033;
+  border: 2px solid #cbd5e1;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.choice-option:hover:not(:disabled) {
+  border-color: #2563eb;
+}
+
+.choice-option.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.choice-option.correct-option {
+  border-color: #15803d;
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+.choice-option.wrong-option {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.choice-option:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* ---------- Matching pairs ---------- */
+
+.match-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.match-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-item {
+  width: 100%;
+  background: white;
+  color: #172033;
+  border: 2px solid #cbd5e1;
+  padding: 14px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.match-item:hover:not(:disabled) {
+  border-color: #2563eb;
+}
+
+.match-item.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.match-item.matched {
+  border-color: #15803d;
+  background: #ecfdf3;
+  color: #15803d;
+  cursor: default;
+  opacity: 0.85;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.match-item.shake-wrong {
+  animation: shake 0.3s;
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* ---------- Buttons ---------- */
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.secondary {
+  background: #64748b;
+}
+
+.message {
+  min-height: 24px;
+  font-weight: bold;
+  margin: 18px 0 0;
+}
+
+.correct {
+  color: #15803d;
+}
+
+.wrong {
+  color: #dc2626;
+}
+
+.hidden {
+  display: none;
+}
+
+.empty-state {
+  background: white;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  color: #5d6779;
+}
+
+/* ---------- Manage Questions (teacher mode) ---------- */
+
+.teacher-card label {
+  margin-top: 16px;
+}
+
+.teacher-card input,
+.teacher-card select,
+.teacher-card textarea {
+  margin-bottom: 4px;
+}
+
+.question-item {
+  border-top: 1px solid #dbe3ef;
+  padding: 16px 0;
+}
+
+.question-item p {
+  margin: 6px 0;
+}
+
+.question-item button {
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.type-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: normal;
+  color: #5d6779;
+  background: #eef2f7;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.delete-button {
+  background: #dc2626;
+}
+
+.edit-button {
+  background: #d97706;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+  .match-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-button {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+
+/* ---------- Teacher inner tabs ---------- */
+
+/* The row containing the Questions / Classes tab buttons */
+.teacher-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #dbe3ef;
+}
+
+/* Each inner tab button - no background, just an underline when active */
+.teacher-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 8px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #5d6779;
+  margin-bottom: -2px;
+  border-radius: 0;
+}
+
+/* The active inner tab gets a blue underline and blue text */
+.teacher-tab-btn.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* ---------- Class list ---------- */
+
+/* Small grey label above the student link */
+.class-link-label {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  color: #5d6779;
+}
+
+/* Row with the readonly link input and Copy button side by side */
+.class-link-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* The readonly input showing the student link */
+.class-link-input {
+  flex: 1;
+  font-size: 13px;
+  padding: 8px 10px;
+  background: #f3f6fb;
+  color: #374151;
+}
+
+/* Copy button */
+.copy-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  background: #2563eb;
+}
+
+/* ---------- Lessons ---------- */
+
+/* The panel that opens below a class card when you click Manage lessons */
+.lessons-panel {
+  margin-top: 12px;
+  border-top: 1px solid #dbe3ef;
+  padding-top: 12px;
+}
+
+/* Heading row inside the lessons panel */
+.lessons-header h4 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #172033;
+}
+
+/* Each individual lesson row */
+.lesson-item {
+  border-top: 1px solid #dbe3ef;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lesson-item p {
+  margin: 0;
+}
+
+/* Small grey text showing question count */
+.lesson-question-count {
+  font-size: 13px;
+  color: #5d6779;
+}
+
+/* Row with the title input and Add lesson button */
+.add-lesson-form {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The form that appears with checkboxes when you click Add lesson */
+.lesson-form {
+  background: #f3f6fb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-form h4 {
+  margin: 0 0 8px;
+}
+
+/* Title for each question group (Fill in the Gaps, Multiple Choice etc) */
+.question-group-title {
+  font-weight: bold;
+  margin: 8px 0 4px;
+  color: #2563eb;
+}
+
+/* Each checkbox row */
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+/* Save and Cancel buttons inside the lesson form */
+.save-lesson-btn {
+  background: #15803d;
+  margin-top: 8px;
+}
+
+.cancel-lesson-btn {
+  background: #64748b;
+}
+
+/* ---------- Student landing screen ---------- */
+
+
+/* Full screen overlay that covers everything behind it */
+.overlay-screen {
+  position: fixed;
+  inset: 0;
+  background: #f3f6fb;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay-screen:not(.hidden) {
+  display: flex;
+}
+
+/* The card in the middle of the landing screen */
+.landing-card {
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.landing-card h1 {
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.landing-card p {
+  text-align: center;
+  color: #5d6779;
+  margin: 0;
+}
+
+/* ---------- Student lesson picker ---------- */
+
+/* Makes the landing card wider for the lesson list */
+#student-lessons .landing-card {
+  max-width: 500px;
+}
+
+/* Each lesson button the student can click */
+.lesson-pick-btn {
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: #172033;
+  border: 2px solid #dbe3ef;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.lesson-pick-btn:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* ---------- Back to lessons button ---------- */
+
+#back-to-lessons-btn {
+  display: block;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+#back-to-lessons-btn.hidden {
+  display: none;
+}
